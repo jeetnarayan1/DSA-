@@ -1,96 +1,82 @@
-Equilibrium Index of an Array
+## Equilibrium Index of an Array (Brute Force Left-Sum vs. Right-Sum Scan)
 
-* **Trigger (Pehchan):**
-  Kisi index ke left side aur right side ka sum barabar
-  chahiye (index khud exclude hoga) ->
-  **Prefix Sum + Suffix Sum (`total - prefSum - arr[i]`)**.
+- **Trigger (Pehchan):**
+  Array mein aisa index `i` dhoondhna ho jahan
+  `i` se pehle ke elements ka sum (`leftSum`)
+  aur `i` ke baad ke elements ka sum (`rightSum`)
+  barabar ho -> **Index-by-Index Left & Right
+  Sum Comparison** (har index `i` ke liye `0` se
+  `i - 1` ka sum `leftSum` aur `i + 1` se
+  `arr.length - 1` ka sum `rightSum` nikalna;
+  `leftSum == rightSum` par `i` return karna,
+  aur na milne par `-1` return karna; note: ise
+  `totalSum - leftSum - arr[i] == leftSum` se
+  `O(N)` prefix/total-sum mein bhi optimize kiya
+  ja sakta hai).
 
-* **Core Logic:**
-  * Pehle poore array ka `total` sum nikaal lein;
-    `prefSum = 0` rakhein.
-  * Har index `i` par `sufSum = total - prefSum - arr[i]`
-    calculate karein.
-  * Agar `prefSum == sufSum` ho, toh `i` return kar dein.
-  * Warna `prefSum += arr[i]` karke aage badhein.
+- **Variables:**
+  - `i`: outer loop index (`0` se `arr.length - 1`)
+    jo current candidate equilibrium index ko
+    represent karta hai.
+  - `leftSum`: index `0` se `i - 1` tak ke elements
+    ka sum (har `i` ke liye `0` se reset hota
+    hai).
+  - `j`: inner loops mein left side (`0` se `i - 1`)
+    aur right side (`i + 1` se `arr.length - 1`)
+    ke elements ko add karne wala index.
+  - `rightSum`: index `i + 1` se `arr.length - 1`
+    tak ke elements ka sum (har `i` ke liye `0`
+    se reset hota hai).
 
-* **Edge Cases:**
-  * Koi equilibrium index na ho -> `-1` return hoga.
-  * Index `0` equilibrium ho (`prefSum == 0` aur baaki
-    sabka sum `0` ho) -> pehle hi iteration mein handle.
-  * Last index (`n - 1`) equilibrium ho (`sufSum == 0`) ->
-    `sufSum` `0` aayega aur `prefSum` se match karega.
-  * Negative numbers aur `0`s array mein ho sakte hain
-    (isliye two-pointer sum comparison yahan kaam nahi
-    karta).
+- **Core Logic:**
+  - Outer loop `i = 0` se `arr.length - 1` tak
+    chalta hai.
+  - Pehle inner loop (`j = 0` se `i - 1`) se
+    `leftSum` nikaalte hain (`i == 0` par loop
+    nahi chalta, toh `leftSum = 0`).
+  - Doosre inner loop (`j = i + 1` se `arr.length - 1`)
+    se `rightSum` nikaalte hain (`i == arr.length - 1`
+    par loop nahi chalta, toh `rightSum = 0`).
+  - Agar `leftSum == rightSum` ho, toh pehla valid
+    equilibrium index `i` return kar dete hain.
+  - Poore array mein koi equilibrium index na
+    mile toh `-1` return hota hai.
 
-* **Complexity:**
-  Time: `O(N)` | Space: `O(1)`
+- **Edge Cases:**
+  - Index `0` equilibrium ho (jaise `[0, -3, 3]`)
+    -> `i = 0` par `leftSum = 0` aur `rightSum = 0`
+    hoga aur `0` return hoga.
+  - Last index `arr.length - 1` equilibrium ho
+    (jaise `[5, -5, 10]`) -> `i = 2` par `leftSum = 0`
+    aur `rightSum = 0` hoga aur `2` return hoga.
+  - Negative numbers ya `0`s array mein hon ->
+    sum subtraction/addition se ye approach
+    negative values ko bhi handle karti hai.
+  - Koi equilibrium index na ho -> `-1` return
+    hoga.
 
-### The "Why" Check
-1. **Brute Force:**
-   Har index `i` ke liye `0..i-1` ka sum aur `i+1..n-1`
-   ka sum alag loops se nikaalein (`Time: O(N^2)`).
-2. **Bottleneck:**
-   Har index par left aur right sums dobara calculate
-   karne se repeated addition ho raha tha.
-3. **Optimization:**
-   `total` sum aur running `prefSum` se `sufSum` ko `O(1)`
-   mein nikaal liya (`total - prefSum - arr[i]`), jisse
-   bina extra prefix/suffix arrays ke `O(N)` time aur
-   `O(1)` space mein kaam ho gaya.
-
----
-
-
-Prefix Sum & Suffix Sum (Core Technique)
-
-* **Trigger (Pehchan):**
-  Array mein repeated range sum queries (`L` to `R`),
-  left/right cumulative totals, ya kisi index ko
-  exclude karke left-right sum chahiye
-  -> **Prefix Sum / Suffix Sum Array**.
-
-* **Core Logic:**
-  * **Prefix Sum (`pref[i]`):** Index `0` se `i` tak ke
-    sabhi elements ka sum.
-    * `pref[0] = arr[0]`
-    * `pref[i] = pref[i - 1] + arr[i]`
-    * Range sum `[L..R]`: `pref[R] - (L > 0 ? pref[L - 1] : 0)`
-  * **Suffix Sum (`suf[i]`):** Index `i` se `n - 1` tak ke
-    sabhi elements ka sum.
-    * `suf[n - 1] = arr[n - 1]`
-    * `suf[i] = suf[i + 1] + arr[i]`
-    * Range sum `[L..R]`: `suf[L] - (R < n - 1 ? suf[R + 1] : 0)`
-  * **Space Optimization:** Agar sirf one-pass mein
-    left/right sum chahiye, toh pure array ki jagah
-    `total` sum aur ek running variable (`prefSum` ya
-    `sufSum`) se `O(1)` space mein kaam ho sakta hai.
-
-* **Edge Cases:**
-  * `L == 0` ya `R == n - 1` par boundary check
-    (`L > 0` / `R < n - 1`) zaroori hai taaki out-of-bounds
-    na aaye.
-  * Array empty ho (`n == 0`) -> handle karna zaroori hai.
-  * Large values / many queries par `long` use karein
-    taaki integer overflow na ho.
-  * Negative numbers aur zeros par bhi ye technique
-    100% kaam karti hai.
-
-* **Complexity:**
-  Precomputation: `Time: O(N) | Space: O(N)`
-  Per Query: `Time: O(1)` (Running variable: `Space: O(1)`)
+- **Time & Space Complexity:**
+  Time: `O(N^2)` (har `i` ke liye `leftSum` aur
+  `rightSum` nikalne mein lagbhag `N` additions
+  lagte hain; `totalSum` formula se ise `O(N)`
+  mein kiya ja sakta hai) | Space: `O(1)` (sirf
+  `i`, `j`, `leftSum`, `rightSum` variables use
+  ho rahe hain, koi extra array/map nahi).
 
 ### The "Why" Check
 1. **Brute Force:**
-   Har range `[L..R]` ya index `i` ke liye `L` se `R` tak
-   loop chala kar dobara sum nikaalein
-   (`Time: O(N)` per query -> `O(Q * N)` for `Q` queries).
+   Har index `i` ke liye left (`0..i-1`) aur
+   right (`i+1..n-1`) ke elements ko alag-alag
+   loops se add karke `leftSum == rightSum` check
+   karna (`O(N^2)`).
 2. **Bottleneck:**
-   Ek hi subarray ke elements ka sum har query mein
-   baar-baar add karna pad raha tha.
+   Har index `i` par left aur right sums ko
+   shuru se dobara jodne se `O(N^2)` time lagta
+   hai.
 3. **Optimization:**
-   Ek baar `O(N)` mein cumulative sums store karke
-   (ya `total` + running sum use karke) har query ka
-   answer `O(1)` time mein nikaal liya.
-
----
+   Agar poore array ka `totalSum` pehle nikal
+   lein, toh har `i` par `rightSum = totalSum - leftSum - arr[i]`
+   se `O(1)` mein right sum mil jaata hai aur
+   `leftSum += arr[i]` ke saath poora kaam
+   `O(N)` time aur `O(1)` space mein ho jaata
+   hai.
