@@ -2,19 +2,18 @@ class Solution {
     public static int findEquilibrium(int arr[]) {
         // code here
         
-        int n = arr.length;
-        
-        int prefSum = 0, total = 0;
-        
-        for(int ele : arr) total += ele;
-        
-        for(int i = 0; i < n; i++){
-            int sufSum = total - prefSum - arr[i];
-            
-            if(prefSum == sufSum) return i;
-            
-            prefSum += arr[i];
+        for (int i = 0; i < arr.length; ++i) {
+            int leftSum = 0;
+            for (int j = 0; j < i; j++)
+                leftSum += arr[j];
+            int rightSum = 0;
+            for (int j = i + 1; j < arr.length; j++)
+                rightSum += arr[j];
+
+            if (leftSum == rightSum)
+                return i;
         }
+
         return -1;
     }
 }
