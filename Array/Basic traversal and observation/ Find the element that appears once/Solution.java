@@ -1,22 +1,14 @@
 class Solution {
     int single(int[] arr) {
         // code here
-        int low  = 0;
-        int high = arr.length - 1;
-        while(low < high){
-            int mid = low + (high - low)/2;
-            
-            if(mid % 2 == 1) mid--;
-            
-            if(arr[mid] == arr[mid+1]){
-                low = mid + 2;
-                
+        static int single(int[] arr) {
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i += 2) {
+            if (arr[i] != arr[i + 1]) {
+                return arr[i];
             }
-            else{
-                high = mid;
-            }
-            
         }
-        return arr[low];
+        return arr[n - 1];
     }
 }
