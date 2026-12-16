@@ -1,3 +1,5 @@
+## 1C. Greedy observation in arrays
+
 - Best time to buy and sell stock — one transaction
 - Maximum profit with multiple transactions
 - Maximum subarray sum — Kadane's algorithm
