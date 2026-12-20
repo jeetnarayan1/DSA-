@@ -5,3 +5,4 @@
 - Count distinct elements in every window.
 - Maximum sum of distinct elements in a window.
 - Find anagrams of a pattern in a string.
+- Maximum Points You Can Obtain from Cards
