@@ -1,3 +1,4 @@
+- Linear Search
 - Largest element in an array
 - Smallest element in an array
 - Second largest element
@@ -18,3 +19,4 @@
 - Find the maximum difference between two elements
 - Find the longest increasing contiguous subarray
 - Rearrange array elements by sign
+
