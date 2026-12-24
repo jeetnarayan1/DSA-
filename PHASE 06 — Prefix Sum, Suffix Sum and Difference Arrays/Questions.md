@@ -1,0 +1,5 @@
+- Find prefix sum array.
+- Range sum query.
+- Range Sum Queries With Updates.
+- Find pivot index.
+- Product of array except self.
