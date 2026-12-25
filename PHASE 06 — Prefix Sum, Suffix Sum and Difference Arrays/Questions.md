@@ -3,3 +3,8 @@
 - Range Sum Queries With Updates.
 - Find pivot index.
 - Product of array except self.
+- Find subarray with a given sum.
+- Find longest zero-sum subarray.
+- Longest Subarray Sum Divisible by K.
+- Subarray Sums Divisible by K.
+- Maximum Subarray Sum With Length Divisible by K.
