@@ -8,3 +8,5 @@
 - Longest Subarray Sum Divisible by K.
 - Subarray Sums Divisible by K.
 - Maximum Subarray Sum With Length Divisible by K.
+- Corporate Flights Bookings.
+- Range addition queries using difference array
