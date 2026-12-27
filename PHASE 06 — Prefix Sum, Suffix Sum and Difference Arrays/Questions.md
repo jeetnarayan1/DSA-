@@ -10,3 +10,6 @@
 - Maximum Subarray Sum With Length Divisible by K.
 - Corporate Flights Bookings.
 - Range addition queries using difference array
+- Count submatrices with target sum (squares).
+- Number of Submatrices That Sum to Target (all rectangle).
+- Maximum sum rectangle in a 2D matrix.
