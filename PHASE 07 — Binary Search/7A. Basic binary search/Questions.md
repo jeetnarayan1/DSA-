@@ -1,0 +1,12 @@
+- Implement iterative binary search.
+- Implement recursive binary search.
+- Find first occurrence.
+- Find last occurrence.
+- Count occurrences.
+- Find lower bound.
+- Find upper bound.
+- Search insert position.
+- ind floor and ceil.
+- Find square root.
+- Find Nth root of a number.
+- Find a peak element.
